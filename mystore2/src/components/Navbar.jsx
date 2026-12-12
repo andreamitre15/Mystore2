@@ -1,5 +1,6 @@
 
 import React from 'react'
+import SearchInput from './SearchInput.jsx'
 
 const Navbar = () => (
   <header className="bg-pink-500 text-white shadow-md">
@@ -20,7 +21,9 @@ const Navbar = () => (
             <a href="#" className="hover:text-pink-200 transition">About</a>
           </li>
         </ul>
+        
       </nav>
+      <SearchInput />
 
       {/* Carrito */}
       <span className="bg-white text-pink-500 px-3 py-1 rounded-full font-semibold hover:bg-pink-100 transition">
