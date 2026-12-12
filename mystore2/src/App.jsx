@@ -1,52 +1,25 @@
-import { products } from "./data/products";
+import { Routes, Route } from "react-router-dom";
+import NavBar from "./components/NavBar.jsx";
+import ItemListContainer from "./components/ItemListContainer.jsx";
+import ItemDetailContainer from "./components/ItemDetailContainer.jsx";
+import Cart from "./components/Cart.jsx";
+import CheckoutForm from "./components/CheckoutForm.jsx";
 
-import ProductList from "./components/ProductList";
-import Navbar from "./components/Navbar.jsx";
-import GrinBg from "./components/GrinBg.jsx";
-import Footer from "./components/Footer.jsx";
-import ProductListContainer from "./components/ProductListContainer.jsx";
-
-function App() {
-  return (
-    <div>
-      <Navbar />
-      <GrinBg>
-        <main className="flex-1 p-6">
-          <div className="drawer">
-            <input id="my-drawer-1" type="checkbox" className="drawer-toggle" />
-            <div className="drawer-content">
-              {/* Page content here */}
-              <label htmlFor="my-drawer-1" className="btn drawer-button">
-                Categorías
-              </label>
-            </div>
-            <div className="drawer-side">
-              <label
-                htmlFor="my-drawer-1"
-                aria-label="close sidebar"
-                className="drawer-overlay"
-              ></label>
-              <ul className="menu bg-base-200 min-h-full w-80 p-4">
-                {/* Sidebar content here */}
-                <li>
-                  <a>Categoria A</a>
-                </li>
-                <li>
-                  <a>Categoria B</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-6">
-            Product Catalog
-          </h1>
-          {/* <ProductList products={products} /> */}
-          <ProductListContainer />
-        </main>
-      </GrinBg>
-      <Footer />
-    </div>
-  );
-}
+const App = () => (
+  <div className="min-h-screen flex flex-col bg-gray-100 text-gray-800">
+    <NavBar />
+    <main className="flex-1 w-full max-w-6xl mx-auto p-6">
+      <Routes>
+        <Route path="/" element={<ItemListContainer />} />
+        <Route path="/category/:categoryId" element={<ItemListContainer />} />
+        <Route path="/item/:itemId" element={<ItemDetailContainer />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<CheckoutForm />} />
+        <Route path="*" element={<p>Página no encontrada.</p>} />
+      </Routes>
+    </main>
+    <footer className="bg-pink-600 text-white py-4 text-center">ABRIL Store</footer>
+  </div>
+);
 
 export default App;

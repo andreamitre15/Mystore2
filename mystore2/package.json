@@ -9,12 +9,17 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "seed": "node --env-file=.env scripts/seed.js",
+    "predeploy": "npm run build"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "daisyui": "^5.8.3",
+    "firebase": "^13.5.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.7",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
